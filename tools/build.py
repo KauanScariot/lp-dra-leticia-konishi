@@ -38,13 +38,13 @@ FAQ_COMMON = [
     ('E se eu precisar remarcar?', 'Sem custo, com mais de 24 horas de antecedência. Com menos de 24 horas ou em caso de falta, o valor da avaliação não é devolvido.'),
 ]
 
-SUB = 'Avaliação de 90 minutos com a Dra. Letícia Konishi, com análise da pele por imagem e um plano feito pro seu rosto, que você pode fazer por etapas. '
+SUB = 'Com o Método 4Beauty, a Dra. Letícia Konishi cuida do seu rosto como um todo: toxina, preenchimento, bioestimulador e pele num plano só, feito pra você e no seu ritmo. '
 
 CITIES = {
     'floripa': dict(
         TITLE='Dra. Letícia Konishi | Avaliação facial em Florianópolis',
-        DESC='Firmeza, olhar descansado e menos marcas, sem perder o seu rosto. Avaliação de 90 minutos com a Dra. Letícia Konishi na Trindade, em Florianópolis.',
-        HERO_SUB=SUB + 'Na Trindade, em Florianópolis.',
+        DESC='Rejuvenescer sem deixar de ser você. Avaliação de 90 minutos com a Dra. Letícia Konishi na Trindade, em Florianópolis.',
+        HERO_SUB=SUB + 'Em Florianópolis.',
         HERO_EXTRA='',
         ASK_CARDS=ask_cards(ASK_COMMON_1 + [
             ('Moro em outra cidade.', 'A clínica fica na Trindade, em Florianópolis. Se você vem de fora, a gente encaixa a avaliação no dia que fica melhor pra você.'),
@@ -60,8 +60,8 @@ CITIES = {
     ),
     'sp': dict(
         TITLE='Dra. Letícia Konishi | Avaliação facial em São Paulo',
-        DESC='Firmeza, olhar descansado e menos marcas, sem perder o seu rosto. Avaliação de 90 minutos com a Dra. Letícia Konishi em Perdizes, São Paulo.',
-        HERO_SUB=SUB + 'Em Perdizes, São Paulo.',
+        DESC='Rejuvenescer sem deixar de ser você. Avaliação de 90 minutos com a Dra. Letícia Konishi em Perdizes, São Paulo.',
+        HERO_SUB=SUB + 'Em São Paulo.',
         HERO_EXTRA='',  # TODO: "A Dra. Letícia atende em São Paulo [dias ou frequência]" -> '<p class="hero-city">...</p>'
         ASK_CARDS=ask_cards(ASK_COMMON_1 + [
             ('A Dra. atende sempre em São Paulo?', 'A Dra. atende em Perdizes. Na hora de agendar, a secretária te passa as próximas datas.'),
