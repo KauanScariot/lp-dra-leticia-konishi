@@ -1,8 +1,10 @@
 {
   "redirects": [
+    { "source": "/", "destination": "/floripa", "permanent": false },
     { "source": "/admin", "destination": "/admin/", "permanent": false }
   ],
   "headers": [
-    { "source": "/admin/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-store" }] }
+    { "source": "/admin/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-store" }] },
+    { "source": "/template.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ]
 }
