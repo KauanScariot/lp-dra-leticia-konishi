@@ -344,6 +344,15 @@ details[open] .plus{transform:rotate(45deg)}
 .final .cta{margin-top:20px}
 footer{background:var(--night);border-top:1px solid rgba(242,194,154,.14);padding:32px 24px;text-align:center;font-size:13px;line-height:1.7;color:rgba(255,248,240,.55)}
 
+/* ===== LOGO ===== */
+.topnav nav{justify-content:space-between;padding-left:26px}
+.nav-logo{display:flex;align-items:center;flex:none}
+.nav-logo img{display:block;height:24px;width:auto}
+.hero{position:relative}
+.hero-logo{display:none}
+@media (max-width:860px){.hero-logo{display:block;position:absolute;z-index:5;top:28px;left:20px;height:22px;width:auto;filter:drop-shadow(0 2px 8px rgba(10,4,3,.45))}}
+.foot-logo{display:block;height:30px;width:auto;margin:6px auto 16px;opacity:.85}
+
 /* ===== HERO: nota e selos ===== */
 .hero-note{margin-top:14px;font-size:14px;color:rgba(255,248,240,.72)}
 .hero-city{margin-top:12px;font-size:15px;font-weight:600;color:var(--gold)}
@@ -421,6 +430,7 @@ footer{background:var(--night);border-top:1px solid rgba(242,194,154,.14);paddin
 <!-- NAV -->
 <div class="topnav">
 <nav aria-label="Navegação principal">
+<a class="nav-logo" href="#topo" aria-label="Instituto LK, início"><img src="../assets/logo-claro.png" alt="Instituto LK" width="794" height="178"></a>
 <div class="navlinks">
 <a href="#resultados">Resultados</a>
 <a href="#metodo">Método 4Beauty</a>
@@ -444,6 +454,7 @@ footer{background:var(--night);border-top:1px solid rgba(242,194,154,.14);paddin
 
 <!-- HERO -->
 <section id="topo" class="hero">
+<img class="hero-logo" src="../assets/logo-claro.png" alt="Instituto LK" width="794" height="178">
 <div class="hero-stage">
 <img class="bg" src="../assets/hero-bg.webp" alt="Dra. Letícia Konishi" fetchpriority="high">
 <figure class="hero-card hc1"><img src="../assets/hero-card1.webp" alt="Antes e depois de paciente da Dra. Letícia" width="672" height="532"></figure>
@@ -646,7 +657,7 @@ footer{background:var(--night);border-top:1px solid rgba(242,194,154,.14);paddin
 </div>
 </section>
 
-<footer>© 2026 Dra. Letícia Konishi · Todos os direitos reservados.</footer>
+<footer><img class="foot-logo" src="../assets/logo-claro.png" alt="Instituto LK · Estética avançada" width="794" height="178" loading="lazy">© 2026 Dra. Letícia Konishi · Todos os direitos reservados.</footer>
 
 <!-- BARRA FIXA (MOBILE) -->
 <div id="sbar" class="sbar">
