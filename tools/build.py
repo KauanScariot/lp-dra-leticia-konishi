@@ -57,6 +57,7 @@ CITIES = {
         WA_PHONE=PHONE_FLORIPA,
         WA_FROM='Vim pelo site',
         CITY_KEY='floripa',
+        CITY_NAME='Florianópolis',
     ),
     'sp': dict(
         TITLE='Dra. Letícia Konishi | Avaliação facial em São Paulo',
@@ -74,6 +75,7 @@ CITIES = {
         WA_PHONE=PHONE_SP,
         WA_FROM='Vim pelo site de São Paulo',
         CITY_KEY='sp',
+        CITY_NAME='São Paulo',
     ),
 }
 
