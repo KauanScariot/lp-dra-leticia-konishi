@@ -16,7 +16,7 @@
 /* ===== FONTE DOS TÍTULOS: Catalina Village (Dealita Studio, licença paga) =====
    Coloque os arquivos licenciados em assets/fonts/ com estes nomes.
    Enquanto eles não estiverem lá, os títulos caem na Bodoni Moda (só para pré-visualizar). */
-@font-face{font-family:'Catalina Village';src:url(assets/fonts/catalina-village.woff2) format('woff2'),url(assets/fonts/catalina-village.otf) format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Catalina Village';src:url(assets/fonts/catalina-village.woff2) format('woff2'),url(assets/fonts/catalina-village.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
 
 /* ===== IDENTIDADE: MARROM + BRANCO ===== */
 :root{
@@ -323,6 +323,7 @@ p{text-wrap:pretty}
 .unit h3{font-size:clamp(28px,2.6vw,36px);line-height:1.05;color:var(--ink)}
 .unit-ad{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.55;color:var(--text)}
 .unit-ad svg{flex:none;margin-top:3px;color:var(--caramel)}
+.unit-ad span{flex:1 1 auto;min-width:0;text-wrap:wrap}
 @media (max-width:760px){.units{grid-template-columns:1fr;margin-bottom:72px}}
 .faq-wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
 .faq-t{text-align:center;font-size:clamp(36px,4vw,56px)}
