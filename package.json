@@ -1,0 +1,5 @@
+{
+  "name": "lp-dra-leticia-konishi",
+  "private": true,
+  "engines": { "node": ">=18" }
+}

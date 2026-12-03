@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Dra. Letícia Konishi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Radiant Charisma';src:url(/assets/radiant-charisma-500.otf) format('opentype');font-weight:500;font-display:swap}
+:root{color-scheme:dark;--bg:#1C130E;--glow:rgba(166,124,91,.18);--sf:rgba(255,244,232,.035);--sf2:#1A0D08;--line:rgba(217,168,103,.2);--line2:rgba(217,168,103,.1);--tx:#FFF4E8;--mu:#CBBCAD;--so:#9C8B7B;--ac:#C9A27F;--actx:#1A110B;--em:#E9D3B6;--in:rgba(255,244,232,.05);--ok:#9FCB98;--okbg:rgba(159,203,152,.12);--no:#CBBCAD;--nobg:rgba(255,244,232,.06);--sh:0 40px 100px rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(ellipse at 80% -10%,var(--glow) 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--tx);font-family:'Inter Tight',system-ui,sans-serif;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:'Radiant Charisma','Newsreader',Georgia,serif;font-weight:500;letter-spacing:0;margin:0}
+h1 em,h2 em{font-style:normal;color:var(--em)}
+button{font-family:inherit}
+.btn{border:0;cursor:pointer;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ac);color:var(--actx);font-size:14px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;transition:transform .15s ease,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:default}
+.ghost{border:1px solid var(--line);cursor:pointer;min-height:42px;padding:0 16px;border-radius:999px;background:transparent;color:var(--tx);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.ghost:hover{border-color:var(--ac)}
+.ghost svg{width:16px;height:16px}
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{width:100%;max-width:420px;background:var(--sf2);border:1px solid var(--line);border-radius:28px;padding:40px 32px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:22px}
+.card h1{font-size:36px;line-height:1.1;text-align:center}
+.card p.sub{margin:-10px 0 0;text-align:center;color:var(--mu);font-size:15px}
+.fld{display:flex;flex-direction:column;gap:8px}
+.fld label{font-size:13px;font-weight:600;color:var(--mu)}
+.fld input{height:52px;border-radius:14px;border:1px solid var(--line);background:var(--in);color:var(--tx);padding:0 16px;font:inherit;font-size:16px;outline:none}
+.fld input:focus{border-color:var(--ac)}
+#lerr{margin:0;color:#E08A7A;font-size:14px;text-align:center;min-height:20px}
+/* painel */
+#app{max-width:1240px;margin:0 auto;padding:40px 24px 64px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.top h1{font-size:44px;line-height:1.05}
+.top p{margin:8px 0 0;color:var(--mu);font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.stat{background:var(--sf);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.stat b{display:block;font-family:'Radiant Charisma',Georgia,serif;font-weight:500;font-size:40px;line-height:1;color:var(--tx)}
+.stat span{display:block;margin-top:10px;font-size:13px;color:var(--mu)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;color:var(--mu);border-radius:999px;min-height:38px;padding:0 16px;font-size:14px;font-weight:500;cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--actx)}
+#upd{font-size:13px;color:var(--so)}
+.tw{background:var(--sf);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--so);padding:16px 18px;border-bottom:1px solid var(--line)}
+td{padding:16px 18px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.4}
+tr:last-child td{border-bottom:0}
+td.dt{white-space:nowrap;color:var(--mu)}
+td.main{font-weight:600;color:var(--tx)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.no{background:var(--nobg);color:var(--no)}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:12px;color:var(--mu);white-space:nowrap}
+.src{color:var(--mu);font-size:13px}
+.wa{color:var(--ac);font-weight:600;text-decoration:none;white-space:nowrap}
+.empty{padding:56px 24px;text-align:center;color:var(--mu);font-size:15px;line-height:1.6}
+.demo{background:var(--ac);color:var(--actx);text-align:center;font-size:13px;font-weight:600;padding:10px 16px}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.top h1{font-size:36px}}
+@media (max-width:700px){
+  #app{padding:28px 16px 48px}
+  .top{align-items:flex-start}
+  .stat{padding:16px 18px}.stat b{font-size:32px}
+  .tw{background:transparent;border:0;border-radius:0}
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+  td{border:0;padding:5px 0;display:flex;justify-content:space-between;gap:16px;text-align:right}
+  td::before{content:attr(data-l);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--so);text-align:left;flex:none;padding-top:2px}
+  td.main{display:block;text-align:left;font-size:16px;padding:0 0 8px}
+  td.main::before{display:none}
+}
+</style>
+</head>
+<body>
+
+<section id="login" hidden>
+  <form class="card" id="lform" autocomplete="on">
+    <h1>Painel <em>Dra. Letícia</em></h1>
+    <p class="sub">Respostas do questionário da página da Dra. Letícia Konishi.</p>
+    <div class="fld"><label for="u">Login</label><input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+    <div class="fld"><label for="p">Senha</label><input id="p" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn" id="lbtn" type="submit">Entrar</button>
+    <p id="lerr" role="alert"></p>
+  </form>
+</section>
+
+<main id="app" hidden>
+  <div class="top">
+    <div><h1>Respostas do <em>questionário</em></h1><p>Quem preencheu o agendamento na página da Dra. Letícia Konishi.</p></div>
+    <div class="acts">
+      <button class="ghost" type="button" onclick="load()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>Atualizar</button>
+      <button class="ghost" type="button" onclick="csv()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Exportar planilha</button>
+      <button class="ghost" type="button" onclick="logout()">Sair</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="s1">0</b><span>Respostas no total</span></div>
+    <div class="stat"><b id="s2">0</b><span>Hoje</span></div>
+    <div class="stat"><b id="s3">0</b><span>Últimos 7 dias</span></div>
+    <div class="stat"><b id="s4">0%</b><span>Abriram o WhatsApp</span></div>
+  </div>
+  <div class="bar">
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all" type="button">Todas as unidades</button>
+      <button class="chip" data-f="Florianópolis" type="button">Florianópolis</button>
+      <button class="chip" data-f="São Paulo" type="button">São Paulo</button>
+    </div>
+    <span id="upd"></span>
+  </div>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Data</th><th>Nome</th><th>WhatsApp</th><th>O que mais incomoda</th><th>Já fez procedimento</th><th>Abriu o WhatsApp</th><th>Origem</th><th>Unidade</th><th>Aparelho</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden></div>
+  </div>
+</main>
+
+<script>
+var KEY = 'lk_admin_token', ALL = [], FILTER = 'all', TIMER = null;
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
+function tok(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+function setTok(t){ try { t ? localStorage.setItem(KEY, t) : localStorage.removeItem(KEY); } catch(e){} }
+function fmt(ts){ return new Date(ts).toLocaleString('pt-BR', { timeZone:'America/Sao_Paulo', day:'2-digit', month:'2-digit', year:'2-digit', hour:'2-digit', minute:'2-digit' }); }
+function fmtPhone(d){ d = String(d||''); return d.length === 11 ? '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7) : d.length === 10 ? '(' + d.slice(0,2) + ') ' + d.slice(2,6) + '-' + d.slice(6) : d; }
+function origem(l){ var u = l.utm || {}; var a = [u.utm_source, u.utm_campaign].filter(Boolean).join(' · '); if (a) return a; if (u.fbclid) return 'Meta (anúncio)'; if (u.gclid) return 'Google (anúncio)'; if (l.ref) { try { return new URL(l.ref).hostname.replace(/^www\./,''); } catch(e){} } return 'Direto'; }
+function showLogin(msg){ $('app').hidden = true; $('login').hidden = false; $('lerr').textContent = msg || ''; clearInterval(TIMER); }
+function showApp(){ $('login').hidden = true; $('app').hidden = false; }
+
+$('lform').addEventListener('submit', function(e){
+  e.preventDefault();
+  var b = $('lbtn'); b.disabled = true; $('lerr').textContent = '';
+  if (window.DEMO) { setTok('demo'); b.disabled = false; showApp(); load(); return; }
+  fetch('/api/login', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ user:$('u').value, pass:$('p').value }) })
+    .then(function(r){ return r.json().then(function(j){ return { s:r.status, j:j }; }); })
+    .then(function(x){
+      b.disabled = false;
+      if (x.j.ok) { setTok(x.j.token); $('p').value = ''; showApp(); load(); }
+      else $('lerr').textContent = x.s === 429 ? 'Muitas tentativas. Aguarde alguns minutos.' : 'Login ou senha incorretos.';
+    })
+    .catch(function(){ b.disabled = false; $('lerr').textContent = 'Não foi possível conectar. Tente de novo.'; });
+});
+
+function load(){
+  if (window.DEMO) { ALL = demoData(); render(); return; }
+  fetch('/api/leads', { headers:{ Authorization:'Bearer ' + tok() } })
+    .then(function(r){ return r.json().then(function(j){ return { s:r.status, j:j }; }); })
+    .then(function(x){
+      if (x.s === 401) { setTok(null); return showLogin('Sua sessão expirou. Entre de novo.'); }
+      if (!x.j.ok) { ALL = []; render(x.j.error === 'db' ? 'O banco de dados ainda não foi conectado na Vercel. Assim que ele estiver ligado, as respostas aparecem aqui.' : 'Não foi possível carregar as respostas agora.'); return; }
+      ALL = x.j.leads || []; render();
+    })
+    .catch(function(){ render('Não foi possível carregar as respostas agora.'); });
+  clearInterval(TIMER); TIMER = setInterval(load, 60000);
+}
+
+function render(err){
+  var list = FILTER === 'all' ? ALL : ALL.filter(function(l){ return l.unit === FILTER; });
+  var now = Date.now(), day = function(ts){ return new Date(ts).toLocaleDateString('pt-BR', { timeZone:'America/Sao_Paulo' }); }, today = day(now);
+  var clicked = list.filter(function(l){ return l.clickedAt; }).length;
+  $('s1').textContent = list.length;
+  $('s2').textContent = list.filter(function(l){ return day(l.createdAt) === today; }).length;
+  $('s3').textContent = list.filter(function(l){ return l.createdAt >= now - 7*864e5; }).length;
+  $('s4').textContent = list.length ? Math.round(clicked / list.length * 100) + '%' : '0%';
+  $('upd').textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
+  $('rows').innerHTML = list.map(function(l){
+    return '<tr>' +
+      '<td class="dt" data-l="Data">' + esc(fmt(l.createdAt)) + '</td>' +
+      '<td class="main" data-l="Nome">' + esc(l.name || '—') + '</td>' +
+      '<td data-l="WhatsApp">' + (l.phone ? '<a class="wa" href="https://wa.me/55' + esc(l.phone) + '" target="_blank" rel="noopener">' + esc(fmtPhone(l.phone)) + '</a>' : '—') + '</td>' +
+      '<td data-l="Incomoda">' + esc(l.concern) + '</td>' +
+      '<td data-l="Procedimento">' + esc(l.procedure || '—') + '</td>' +
+      '<td data-l="Abriu o WhatsApp">' + (l.clickedAt ? '<span class="pill ok">Abriu</span>' : '<span class="pill no">Não abriu</span>') + '</td>' +
+      '<td class="src" data-l="Origem">' + esc(origem(l)) + '</td>' +
+      '<td data-l="Unidade"><span class="tag">' + esc(l.unit || '—') + '</span></td>' +
+      '<td class="src" data-l="Aparelho">' + esc(l.device || '—') + '</td>' +
+    '</tr>';
+  }).join('');
+  var e = $('empty');
+  e.hidden = !!list.length && !err;
+  e.textContent = err || 'Ainda não chegou nenhuma resposta' + (FILTER === 'all' ? '.' : ' nesta unidade.');
+}
+
+$('chips').addEventListener('click', function(e){
+  var c = e.target.closest('.chip'); if (!c) return;
+  FILTER = c.getAttribute('data-f');
+  document.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x === c); });
+  render();
+});
+
+function csv(){
+  var list = FILTER === 'all' ? ALL : ALL.filter(function(l){ return l.unit === FILTER; });
+  var head = ['Data','Nome','WhatsApp','O que mais incomoda','Já fez procedimento','Abriu o WhatsApp','Origem','utm_source','utm_medium','utm_campaign','utm_content','Unidade','Aparelho'];
+  var q = function(s){ return '"' + String(s == null ? '' : s).replace(/"/g,'""') + '"'; };
+  var lines = [head.map(q).join(';')].concat(list.map(function(l){ var u = l.utm || {};
+    return [fmt(l.createdAt), l.name, fmtPhone(l.phone), l.concern, l.procedure, l.clickedAt ? 'Sim' : 'Não', origem(l), u.utm_source, u.utm_medium, u.utm_campaign, u.utm_content, l.unit, l.device].map(q).join(';'); }));
+  var blob = new Blob(['﻿' + lines.join('\n')], { type:'text/csv;charset=utf-8' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'respostas-lp-leticia-konishi-' + new Date().toISOString().slice(0,10) + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function logout(){ setTok(null); ALL = []; showLogin(); }
+
+function demoData(){
+  var c = ['Aspecto de cansaço','Flacidez, papada ou rosto "derretendo"','Perfil desarmônico ou rosto assimétrico','Linhas e rugas de expressão','Quero um plano para o rosto todo'];
+  var s = [{ utm_source:'instagram', utm_campaign:'4beauty-dez' }, { utm_source:'facebook', utm_campaign:'4beauty-dez' }, {}, { fbclid:'1' }];
+  var out = [], t = Date.now();
+  for (var i = 0; i < 9; i++) { t -= (i < 3 ? 2.3 : 17) * 36e5; out.push({ id:'d'+i, name:['Ana Paula Souza','Carla Mendes','Juliana Rocha','Patrícia Lima','Fernanda Alves','Renata Costa','Marina Duarte','Beatriz Nunes','Cláudia Reis'][i], phone:'1198765432'+i, unit: i % 3 ? 'Florianópolis' : 'São Paulo', concern:c[i % 5], procedure: i % 2 ? 'Sim' : 'Não', utm:s[i % 4], device: i % 4 ? 'Celular' : 'Computador', createdAt:t, clickedAt: i % 3 === 1 ? null : t + 6e4 }); }
+  return out;
+}
+
+if (tok()) { showApp(); load(); } else showLogin();
+</script>
+</body>
+</html>
