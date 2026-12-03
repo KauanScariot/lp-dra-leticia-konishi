@@ -10,8 +10,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T = open(os.path.join(ROOT, 'template.html'), encoding='utf-8').read()
 
 # WhatsApp da secretária (só dígitos, com 55 + DDD). TODO: confirmar o número de SP.
-PHONE_FLORIPA = '5548000000000'  # TODO: número real
-PHONE_SP = '5511000000000'  # TODO: número real
+PHONE_FLORIPA = '5548988004296'  # (48) 98800-4296
+PHONE_SP = '5548988004296'  # mesmo número da secretária
 
 CHK = '<span class="fear-ico" aria-hidden="true"><svg class="chk" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><polyline points="8 12.3 10.8 15 16 9.5"/></svg></span>'
 
@@ -58,6 +58,8 @@ CITIES = {
         WA_FROM='Vim pelo site',
         CITY_KEY='floripa',
         CITY_NAME='Florianópolis',
+        UNIT_LABEL='Florianópolis',
+        PH_EX='(48) 99999-9999',
     ),
     'sp': dict(
         TITLE='Dra. Letícia Konishi | Avaliação facial em São Paulo',
@@ -76,6 +78,8 @@ CITIES = {
         WA_FROM='Vim pelo site de São Paulo',
         CITY_KEY='sp',
         CITY_NAME='São Paulo',
+        UNIT_LABEL='São Paulo',
+        PH_EX='(11) 99999-9999',
     ),
 }
 

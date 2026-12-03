@@ -363,20 +363,6 @@ footer{background:var(--night);border-top:1px solid rgba(242,194,154,.14);paddin
 @media (max-width:1000px){.hero-seals{margin-left:auto;margin-right:auto;text-align:center}.hero-seals li{align-items:center;padding:0 10px}.hero-seals li:first-child{padding-left:10px}}
 @media (max-width:420px){.hero-seals b{font-size:22px}.hero-seals li{font-size:12px}}
 
-/* ===== O QUE TE INCOMODA ===== */
-.qxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.qx{border-radius:22px;padding:28px 26px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(74,50,38,.05);display:flex;flex-direction:column;gap:10px;transition:transform .25s ease,border-color .25s ease}
-.qx:hover{transform:translateY(-3px);border-color:rgba(107,74,55,.35)}
-.qx h3{font-size:clamp(24px,2.1vw,30px);line-height:1.1;color:var(--ink)}
-.qx p{flex:1;font-size:15.5px;line-height:1.6;color:var(--text)}
-.qx-btn{align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 6px 0 18px;border-radius:999px;border:1px solid rgba(107,74,55,.35);background:transparent;color:var(--brown);font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
-.qx-btn .seta{width:34px;height:34px;border-radius:999px;background:var(--brown);display:flex;align-items:center;justify-content:center}
-.qx-btn .seta svg{stroke:#FFF8F0;width:15px;height:15px}
-.qx-btn:hover{background:var(--brown);color:#FFF8F0}
-.qx-btn:hover .seta{background:#FFF8F0}.qx-btn:hover .seta svg{stroke:var(--brown)}
-@media (max-width:960px){.qxs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.qxs{grid-template-columns:1fr}.qx{padding:24px 22px}}
-
 /* ===== JÁ FEZ PROCEDIMENTO ===== */
 .redo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
 .redo-tx{display:flex;flex-direction:column;gap:18px}
@@ -414,6 +400,32 @@ footer{background:var(--night);border-top:1px solid rgba(242,194,154,.14);paddin
 }
 @media (max-width:400px){.sbar-btn{padding:0 15px;font-size:13px}}
 @media (max-width:339px){.sbar-txt span{display:none}}
+
+/* ===== QUESTIONÁRIO ===== */
+#quiz{position:fixed;inset:0;z-index:60;background:rgba(42,30,23,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px}
+#quiz:not([hidden]){display:flex}
+.qbox{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:#fff;color:var(--ink);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:20px;box-shadow:0 40px 100px rgba(20,12,8,.25)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#qlabel{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--caramel)}
+.qx{border:0;background:transparent;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.qtrack{height:3px;border-radius:3px;background:#EDE4DB;overflow:hidden}
+#qbar{height:100%;width:0%;background:var(--brown);transition:width .3s ease}
+#qtitle{font-size:30px;line-height:1.15}
+#qopts{display:flex;flex-direction:column;gap:10px}
+.qopt{text-align:left;cursor:pointer;min-height:52px;border-radius:14px;border:1px solid #E2D7CC;background:#fff;padding:14px 18px;font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink)}
+.qopt:hover{border-color:var(--brown);background:var(--sand)}
+#qform:not([hidden]),#qfinal:not([hidden]){display:flex}
+#qform,#qfinal{flex-direction:column;gap:10px}
+.qlab{font-size:13px;font-weight:600;color:var(--text);margin-top:2px}
+.qin{min-height:54px;border-radius:14px;border:1px solid #E2D7CC;background:#fff;padding:0 18px;font-family:var(--sans);font-size:16px;color:var(--ink);outline:none;width:100%;transition:border-color .2s}
+.qin::placeholder{color:#AE9F92}
+.qin:focus{border-color:var(--brown)}
+.qerr{margin:0;min-height:18px;font-size:13px;color:#B4442E}
+#qsend{border:0;cursor:pointer;min-height:56px;border-radius:999px;background:var(--brown);color:#fff;font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+#qsend[disabled]{opacity:.6;cursor:default}
+#qfinal p{font-size:15px;line-height:1.65;color:var(--text);font-weight:500}
+#qlink{font-size:14px;padding:0 8px 0 24px;white-space:normal;text-align:center}
+#qback{align-self:flex-start;border:0;background:transparent;cursor:pointer;min-height:44px;padding:0;font-family:var(--sans);font-size:14px;color:var(--text);text-decoration:underline}
 
 /* mobile: espaços e botões */
 @media (max-width:700px){
@@ -654,31 +666,96 @@ footer{background:var(--night);border-top:1px solid rgba(242,194,154,.14);paddin
 <button type="button" class="sbar-btn" data-wa>Agendar avaliação</button>
 </div>
 
+<!-- QUESTIONÁRIO -->
+<div id="quiz" hidden>
+<div class="qbox" role="dialog" aria-modal="true" aria-label="Agendar avaliação">
+<div class="qhead"><span id="qlabel"></span><button type="button" class="qx" onclick="closeQuiz()" aria-label="Fechar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<div class="qtrack"><div id="qbar"></div></div>
+<h3 id="qtitle"></h3>
+<div id="qopts"></div>
+<form id="qform" hidden novalidate>
+<label class="qlab" for="qname">Seu nome</label>
+<input id="qname" class="qin" type="text" name="name" autocomplete="name" autocapitalize="words" maxlength="80" placeholder="Como podemos te chamar?">
+<label class="qlab" for="qphone">Seu WhatsApp</label>
+<input id="qphone" class="qin" type="tel" name="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="{{PH_EX}}">
+<p id="qerr" class="qerr" role="alert"></p>
+<button id="qsend" type="submit">Continuar</button>
+</form>
+<div id="qfinal" hidden><p>Recebemos os seus dados. Agora é só abrir o WhatsApp: a sua mensagem já vai pronta. É só enviar que a equipe da Dra. te responde.</p><a id="qlink" href="#" target="_blank" rel="noopener" class="cta"><span>Abrir conversa no WhatsApp</span><span class="seta" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></span></a></div>
+<button id="qback" type="button" onclick="qBack()" hidden>Voltar</button>
+</div>
 <script>
 // ===== CONFIGURAÇÃO (gerada pelo tools/build.py) =====
 // Todos os botões com data-wa abrem o WhatsApp com a mensagem já escrita.
 var WA_PHONE = '{{WA_PHONE}}';
-var WA_FROM = '{{WA_FROM}}';  // "Vim pelo site" ou "Vim pelo site de São Paulo"
+var WA_FROM = '{{WA_FROM}}';
 
 function toggleMenu(force){var r=document.documentElement;var o=typeof force==='boolean'?force:!r.classList.contains('mnav-open');r.classList.toggle('mnav-open',o);var b=document.querySelector('.mnav-btn');b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')toggleMenu(false)});
 
 function waLink(msg){ return 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(msg); }
-function waMsg(el){
-  var caso = el.getAttribute('data-caso');
-  if (caso) return 'Oi! ' + WA_FROM + ' e queria ver casos de ' + caso;
-  return el.getAttribute('data-msg') || ('Oi! ' + WA_FROM + ' e queria agendar minha avaliação');
+// Todos os botões com data-wa abrem o formulário; no fim, a pessoa vai para o WhatsApp com a mensagem pronta.
+document.addEventListener('click', function(e){ var el = e.target.closest('[data-wa]'); if (!el) return; e.preventDefault(); openQuiz(); });
+
+var UNIT = '{{UNIT_LABEL}}';
+var Q = { step:0 };
+var STEPS = [
+  { title:'O que mais te incomoda hoje no seu rosto?', key:'concern', opts:['Flacidez ou aspecto de cansaço','Marcas e rugas de expressão','Olheiras','Lábios','Contorno do rosto','Qualidade da pele','Quero um plano para o rosto todo'] },
+  { title:'Você já fez algum procedimento estético no rosto?', key:'procedure', opts:['Sim','Não'] }
+];
+var NQ = STEPS.length, NTOTAL = NQ + 1;
+function qid(){ return (Date.now().toString(36) + Math.random().toString(36).slice(2,12)).slice(0,24); }
+function qutm(){ var p = new URLSearchParams(location.search), o = {}; ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ var v = p.get(k); if (v) o[k] = v.slice(0,120); }); if (p.get('fbclid')) o.fbclid = '1'; if (p.get('gclid')) o.gclid = '1'; return o; }
+function digits(s){ return String(s || '').replace(/\D/g,''); }
+function maskPhone(v){ var d = digits(v).slice(0,11); if (d.length <= 2) return d.length ? '(' + d : ''; if (d.length <= 6) return '(' + d.slice(0,2) + ') ' + d.slice(2); if (d.length <= 10) return '(' + d.slice(0,2) + ') ' + d.slice(2,6) + '-' + d.slice(6); return '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7); }
+// Envia o lead para /api/lead (CRM HofHub + painel /admin)
+function sendLead(extra){
+  try {
+    return fetch('/api/lead', { method:'POST', headers:{ 'Content-Type':'application/json' }, keepalive:true,
+      body: JSON.stringify(Object.assign({ id:Q.id, v:'{{CITY_KEY}}', name:Q.name, phone:Q.phone, concern:Q.concern, procedure:Q.procedure, unit:UNIT, utm:qutm(), ref:(document.referrer||'').slice(0,200) }, extra || {})) }).catch(function(){});
+  } catch(e){ return Promise.resolve(); }
 }
-document.addEventListener('click', function(e){
-  var el = e.target.closest('[data-wa]'); if (!el) return;
-  var msg = waMsg(el), url = waLink(msg);
-  if (window.dataLayer) window.dataLayer.push({ event:'clique_whatsapp', cidade:'{{CITY_KEY}}', botao:(el.textContent || '').trim().slice(0,60), queixa:el.getAttribute('data-caso') || '' });
-  var w = window.open(url, '_blank', 'noopener'); if (!w) location.href = url;
+function renderQuiz(){
+  var s = Q.step, el = function(i){ return document.getElementById(i); };
+  el('qlabel').textContent = s > NTOTAL ? 'TUDO PRONTO' : 'PASSO ' + s + ' DE ' + NTOTAL;
+  el('qbar').style.width = (s/(NTOTAL+1)*100) + '%';
+  el('qback').hidden = s <= 1;
+  var o = el('qopts'); o.innerHTML = '';
+  el('qform').hidden = s !== NQ + 1; el('qfinal').hidden = s <= NTOTAL; o.hidden = s > NQ;
+  if (s <= NQ) {
+    var st = STEPS[s-1]; el('qtitle').textContent = st.title;
+    st.opts.forEach(function(t){ var b = document.createElement('button'); b.type = 'button'; b.className = 'qopt'; b.textContent = t; b.onclick = function(){ Q[st.key] = t; Q.step++; renderQuiz(); }; o.appendChild(b); });
+  } else if (s === NQ + 1) {
+    el('qtitle').textContent = 'Para qual WhatsApp a equipe pode te chamar?';
+    el('qerr').textContent = ''; el('qname').value = Q.name || ''; el('qphone').value = Q.phone ? maskPhone(Q.phone) : '';
+    setTimeout(function(){ try { el('qname').focus({ preventScroll:true }); } catch(e){} }, 60);
+  } else {
+    el('qtitle').textContent = 'Tudo pronto, ' + Q.name.split(' ')[0] + '.';
+    el('qlink').href = waLink('Oi! Meu nome é ' + Q.name + '. ' + WA_FROM + ' e queria agendar minha avaliação com a Dra. Letícia.\n• Unidade: ' + UNIT + '\n• O que mais me incomoda: ' + Q.concern + '\n• Já fiz procedimento estético no rosto: ' + Q.procedure);
+  }
+}
+document.getElementById('qphone').addEventListener('input', function(e){ e.target.value = maskPhone(e.target.value); });
+['qname','qphone'].forEach(function(i){ document.getElementById(i).addEventListener('input', function(){ document.getElementById('qerr').textContent = ''; }); });
+document.getElementById('qform').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('qname').value.replace(/\s+/g,' ').trim(), phone = digits(document.getElementById('qphone').value), err = document.getElementById('qerr');
+  if (name.length < 2) { err.textContent = 'Digite o seu nome.'; return document.getElementById('qname').focus(); }
+  if (phone.length < 10 || phone.length > 11) { err.textContent = 'Digite o WhatsApp com DDD, por exemplo {{PH_EX}}.'; return document.getElementById('qphone').focus(); }
+  Q.name = name; Q.phone = phone;
+  var sig = [name, phone, Q.concern, Q.procedure].join('|');
+  if (Q.sent !== sig) { Q.sent = sig; sendLead(); if (window.dataLayer) window.dataLayer.push({ event:'lead_questionario', cidade:'{{CITY_KEY}}' }); }
+  Q.step = NTOTAL + 1; renderQuiz();
 });
+document.getElementById('qlink').addEventListener('click', function(){ if (Q.id && Q.sent) sendLead({ clicked:true }); if (window.dataLayer) window.dataLayer.push({ event:'clique_whatsapp', cidade:'{{CITY_KEY}}' }); });
+function openQuiz(){ Q = { step:1, id:qid() }; document.getElementById('quiz').hidden = false; renderQuiz(); sbarTick(); }
+function closeQuiz(){ document.getElementById('quiz').hidden = true; sbarTick(); }
+function qBack(){ Q.step = Math.max(1, Q.step-1); renderQuiz(); }
+document.getElementById('quiz').addEventListener('click', function(e){ if (e.target === this) closeQuiz(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeQuiz(); });
 
 // barra fixa do mobile
 var sbar = document.getElementById('sbar');
-function sbarTick(){ sbar.classList.toggle('show', window.scrollY > window.innerHeight * 0.55); }
+function sbarTick(){ var busy = !document.getElementById('quiz').hidden; sbar.classList.toggle('show', !busy && window.scrollY > window.innerHeight * 0.55); }
 window.addEventListener('scroll', sbarTick, { passive:true }); window.addEventListener('resize', sbarTick);
 
 // método: os quatro pilares se unem quando a seção aparece
