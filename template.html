@@ -180,14 +180,27 @@ p{text-wrap:pretty}
 
 /* ===== 1. RESULTADOS: carrossel infinito ===== */
 .rs-t{text-align:center;max-width:1000px;margin:0 auto 56px}
-.rs-loop{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
-.rs-run{display:flex;gap:0;width:max-content;animation:rsloop 42s linear infinite}
-.rs-run figure{margin:0 10px;flex:none;height:clamp(300px,34vw,480px)}
-.rs-run img{height:100%;width:auto;display:block;border-radius:20px}
-.rs-loop:hover .rs-run{animation-play-state:paused}
-@keyframes rsloop{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (max-width:700px){.rs-run{animation-duration:30s}.rs-run figure{height:min(300px,72vw);margin:0 6px}}
-@media (prefers-reduced-motion:reduce){.rs-run{animation-duration:180s}}
+.rs-t{margin-bottom:32px}
+.ba-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 36px;max-width:960px}
+.ba-tab{border:1px solid rgba(107,74,55,.28);background:transparent;color:var(--brown);font-family:var(--sans);font-size:14.5px;font-weight:500;padding:11px 20px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+.ba-tab:hover{border-color:var(--brown)}
+.ba-tab[aria-selected="true"]{background:var(--brown);color:#FFF8F1;border-color:var(--brown)}
+.ba-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px max(24px,calc((100vw - 1200px)/2)) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ba-track::-webkit-scrollbar{display:none}
+.ba-track figure{margin:0;flex:none;height:clamp(320px,32vw,460px);aspect-ratio:4/5;scroll-snap-align:start;scroll-margin-left:max(24px,calc((100vw - 1200px)/2));border-radius:20px;overflow:hidden;background:#EFE7E0}
+.ba-track img{width:100%;height:100%;object-fit:cover;display:block}
+.ba-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px}
+.ba-count{min-width:64px;text-align:center;font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+.bab{width:52px;height:52px;border-radius:999px;border:1px solid rgba(107,74,55,.4);background:transparent;color:var(--brown);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s,opacity .2s}
+.bab:hover:not([disabled]){background:var(--brown);color:#FFF8F1;border-color:var(--brown)}
+.bab[disabled]{opacity:.35;cursor:default}
+@media (max-width:700px){
+  .ba-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:0 -24px 28px;padding:0 24px}
+  .ba-tabs::-webkit-scrollbar{display:none}
+  .ba-tab{font-size:14px;padding:10px 16px}
+  .ba-track{gap:12px;padding:4px 24px 8px}
+  .ba-track figure{height:auto;width:78vw;scroll-margin-left:24px}
+}
 
 /* ===== 2. O QUE TE SEGURA: 6 cards ===== */
 .fears{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -493,16 +506,15 @@ footer{background:var(--night);border-top:1px solid rgba(242,194,154,.14);paddin
 <span>Naturalidade</span><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5C12.7 8.2 15.8 11.3 22.5 12C15.8 12.7 12.7 15.8 12 22.5C11.3 15.8 8.2 12.7 1.5 12C8.2 11.3 11.3 8.2 12 1.5Z"/></svg></i><span>Harmonia</span><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5C12.7 8.2 15.8 11.3 22.5 12C15.8 12.7 12.7 15.8 12 22.5C11.3 15.8 8.2 12.7 1.5 12C8.2 11.3 11.3 8.2 12 1.5Z"/></svg></i><span>Elegância</span><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5C12.7 8.2 15.8 11.3 22.5 12C15.8 12.7 12.7 15.8 12 22.5C11.3 15.8 8.2 12.7 1.5 12C8.2 11.3 11.3 8.2 12 1.5Z"/></svg></i><span>Método 4Beauty</span><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5C12.7 8.2 15.8 11.3 22.5 12C15.8 12.7 12.7 15.8 12 22.5C11.3 15.8 8.2 12.7 1.5 12C8.2 11.3 11.3 8.2 12 1.5Z"/></svg></i><span>{{CITY_NAME}}</span><i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5C12.7 8.2 15.8 11.3 22.5 12C15.8 12.7 12.7 15.8 12 22.5C11.3 15.8 8.2 12.7 1.5 12C8.2 11.3 11.3 8.2 12 1.5Z"/></svg></i>
 </div></div>
 
-<!-- 1. RESULTADOS: carrossel infinito, passa sozinho -->
+<!-- 1. RESULTADOS: fotos por categoria (vêm do Canva "Antes e Depois pacientes Instituto LK").
+     Para adicionar: coloque a foto em assets/antes-depois/<categoria>/NN.webp e aumente o data-n da aba. -->
 <section id="resultados" class="s-white rs-sec">
-<div class="wrap"><h2 class="big rs-t two-m">Pacientes reais <em>da Dra. Letícia</em></h2></div>
-<div class="rs-loop">
-<!-- Para adicionar casos, inclua a imagem nos DOIS blocos (o segundo é a cópia que fecha o loop). Formato 1344×1064. -->
-<div class="rs-run">
-<figure><img src="{{A}}assets/resultados/caso-01-h.webp" alt="Antes e depois de paciente da Dra. Letícia" decoding="async"></figure><figure><img src="{{A}}assets/resultados/caso-02-h.webp" alt="Antes e depois de paciente da Dra. Letícia" decoding="async"></figure><figure><img src="{{A}}assets/resultados/caso-01.webp" alt="Antes e depois de paciente da Dra. Letícia" decoding="async"></figure><figure><img src="{{A}}assets/resultados/caso-02.webp" alt="Antes e depois de paciente da Dra. Letícia" decoding="async"></figure><figure><img src="{{A}}assets/resultados/caso-03.webp" alt="Antes e depois de paciente da Dra. Letícia" decoding="async"></figure><figure><img src="{{A}}assets/resultados/caso-04.webp" alt="Antes e depois de paciente da Dra. Letícia" decoding="async"></figure>
-<figure aria-hidden="true"><img src="{{A}}assets/resultados/caso-01-h.webp" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="{{A}}assets/resultados/caso-02-h.webp" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="{{A}}assets/resultados/caso-01.webp" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="{{A}}assets/resultados/caso-02.webp" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="{{A}}assets/resultados/caso-03.webp" alt="" decoding="async"></figure><figure aria-hidden="true"><img src="{{A}}assets/resultados/caso-04.webp" alt="" decoding="async"></figure>
+<div class="wrap">
+<h2 class="big rs-t two-m">Pacientes reais <em>da Dra. Letícia</em></h2>
+<div class="ba-tabs" role="tablist" aria-label="Categorias de antes e depois"><button type="button" role="tab" class="ba-tab" data-cat="4beauty" data-n="38" aria-selected="true">Método 4Beauty</button><button type="button" role="tab" class="ba-tab" data-cat="toxina" data-n="40" aria-selected="false">Toxina botulínica</button><button type="button" role="tab" class="ba-tab" data-cat="labios" data-n="61" aria-selected="false">Lábios</button><button type="button" role="tab" class="ba-tab" data-cat="rino" data-n="62" aria-selected="false">Rinomodelação</button><button type="button" role="tab" class="ba-tab" data-cat="perfil" data-n="28" aria-selected="false">Perfiloplastia</button><button type="button" role="tab" class="ba-tab" data-cat="contorno" data-n="22" aria-selected="false">Contorno facial</button><button type="button" role="tab" class="ba-tab" data-cat="olheiras" data-n="10" aria-selected="false">Olheiras</button><button type="button" role="tab" class="ba-tab" data-cat="pele" data-n="26" aria-selected="false">Pele e colágeno</button></div>
 </div>
-</div>
+<div class="ba-track" id="baTrack" aria-live="polite"></div>
+<div class="wrap"><div class="ba-nav"><button type="button" class="bab" data-d="-1" aria-label="Fotos anteriores"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><span class="ba-count" id="baCount"></span><button type="button" class="bab" data-d="1" aria-label="Próximas fotos"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div></div>
 </section>
 
 <!-- JÁ FEZ PROCEDIMENTO -->
@@ -784,6 +796,31 @@ window.addEventListener('scroll', sbarTick, { passive:true }); window.addEventLi
 })();
 
 
+
+// ===== ANTES E DEPOIS POR CATEGORIA =====
+(function(){
+  var track = document.getElementById('baTrack'), count = document.getElementById('baCount'), tabs = document.querySelectorAll('.ba-tab'), btns = document.querySelectorAll('.bab');
+  if (!track) return;
+  var BASE = '{{A}}assets/antes-depois/', total = 0;
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function load(tab){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+    var cat = tab.getAttribute('data-cat'), n = +tab.getAttribute('data-n'), name = tab.textContent, html = '';
+    for (var i = 1; i <= n; i++) html += '<figure><img src="' + BASE + cat + '/' + pad(i) + '.webp" alt="Antes e depois de ' + name.toLowerCase() + ' com a Dra. Letícia" width="720" height="900" loading="' + (i <= 4 ? 'eager' : 'lazy') + '" decoding="async"></figure>';
+    total = n; track.innerHTML = html; track.scrollLeft = 0; upd();
+  }
+  function per(){ var f = track.querySelector('figure'); return f ? f.getBoundingClientRect().width + 18 : 1; }
+  function upd(){
+    var max = track.scrollWidth - track.clientWidth - 4, i = Math.round(track.scrollLeft / per()) + 1;
+    btns[0].disabled = track.scrollLeft <= 4; btns[1].disabled = track.scrollLeft >= max;
+    count.textContent = Math.min(i, total) + ' / ' + total;
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ load(t); var bar = t.parentElement; bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior:'smooth' }); }); });
+  btns.forEach(function(b){ b.addEventListener('click', function(){ var step = Math.max(per(), Math.floor(track.clientWidth / per()) * per()); track.scrollBy({ left: +b.getAttribute('data-d') * step, behavior:'smooth' }); }); });
+  var raf; track.addEventListener('scroll', function(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(upd); }, { passive:true });
+  window.addEventListener('resize', upd);
+  load(tabs[0]);
+})();
 </script>
 </body>
 </html>
